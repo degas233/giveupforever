@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - main
-  schedule:
-    - cron: "15 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,10 +27,6 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
-
-      - name: Refresh all Bilibili videos
-        shell: pwsh
-        run: .\server.ps1 -OutputPath .\videos.json
 
       - name: Prepare static site
         shell: pwsh
