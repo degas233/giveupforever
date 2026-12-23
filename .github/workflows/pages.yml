@@ -32,7 +32,8 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force _site | Out-Null
-          Copy-Item index.html, videos.json -Destination _site
+          $dataFile = if (Test-Path images.json) { "images.json" } else { "videos.json" }
+          Copy-Item index.html, $dataFile -Destination _site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
